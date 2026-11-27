@@ -1,0 +1,11 @@
+numpy
+scipy
+soundfile
+scikit-learn
+PyYAML
+matplotlib
+pytest
+torch
+torchaudio
+transformers
+gradio

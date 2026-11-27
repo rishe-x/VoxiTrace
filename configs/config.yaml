@@ -1,0 +1,45 @@
+audio:
+  sample_rate: 16000
+  chunk_duration_sec: 4.0
+  chunk_samples: 64000
+  hop_samples: 32000
+
+  vad_mode: "energy"  # energy | none
+  min_signal_peak: 0.0001
+  energy_floor: 0.0001
+  frame_duration_ms: 20
+  frame_hop_ms: 10
+  silence_margin_ms: 100
+  normalization_peak: 0.99
+
+features:
+  n_fft: 512
+  win_length: 400
+  hop_length: 160
+  n_lfcc_filters: 20
+  n_lfcc: 20
+  n_mels: 128
+
+model:
+  backend: "aasist"          # aasist | lightcnn
+  frontend: "lightweight"    # lightweight | wavlm
+  num_classes: 2             # 0 = bonafide, 1 = spoof
+  embedding_dim: 128
+  scale: 30.0
+  margin: 0.35
+  input_sample_rate: 16000
+
+training:
+  batch_size: 16
+  epochs: 20
+  lr_backbone: 0.0001
+  lr_frontend: 0.000001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  early_stopping_patience: 5
+  supcon_weight: 0.1
+  supcon_temperature: 0.07
+
+inference:
+  device: "cpu"
+  threshold: 0.5
